@@ -343,11 +343,21 @@ def process_ticker(symbol):
     Raises on any per-ticker error so the caller can log + skip rather than
     aborting the whole run (yfinance is a flaky external boundary)."""
     ticker = yf.Ticker(symbol)
-    info = ticker.info
-    news = ticker.news
-    hist = ticker.history(period="1y")
 
+    # Save prices before fetching anything else, so a failure below can't cost
+    # us price history. In Oct 2026 Yahoo retired the news endpoint; news was
+    # fetched first, so prices stopped updating for seven weeks.
+    hist = ticker.history(period="1y")
     new_rows = store_history(conn, symbol, hist)
+
+    info = ticker.info
+
+    # Headlines are a nice-to-have: carry on without them.
+    try:
+        news = ticker.news
+    except Exception as e:
+        news = []
+        print(f"[WARN] {symbol}: no headlines this run ({type(e).__name__}: {e})")
 
     price = info["currentPrice"]
     prev_close = info["regularMarketPreviousClose"]

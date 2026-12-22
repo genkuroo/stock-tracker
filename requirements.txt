@@ -1,9 +1,9 @@
 anthropic
 beautifulsoup4==4.14.3
-certifi==2026.5.20
-cffi==2.0.0
+certifi==2026.11.20
+cffi==2.1.1
 charset-normalizer==3.4.7
-curl_cffi==0.15.0
+curl_cffi==0.17.1
 flask
 idna==3.17
 markdown-it-py==4.2.0
@@ -25,4 +25,4 @@ soupsieve==2.8.4
 typing_extensions==4.15.0
 urllib3==2.7.0
 websockets==16.0
-yfinance==1.4.1
+yfinance==1.9.0
